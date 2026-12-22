@@ -14,6 +14,11 @@ export const QUERY_KEYS = {
     all: ["comment"],
     post: (postId: number) => ["comment", "post", postId],
   },
+  follow: {
+    all: ["follow"],
+    follower: (userId: string) => ["follow", "follower", userId],
+    following: (userId: string) => ["follow", "following", userId],
+  },
 };
 
 export const BUCKET_NAME = "uploads";
