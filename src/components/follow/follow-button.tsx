@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { useDeleteFollow } from "@/hooks/mutations/follow/use-delete-follow";
 import { useOpenAlertModal } from "@/store/alert-modal";
 import { useProfileData } from "@/hooks/queries/use-profile-data";
+import { useState } from "react";
 
 export default function FollowButton({
   userId,
@@ -18,6 +19,8 @@ export default function FollowButton({
   const session = useSession();
   const { data: profile } = useProfileData(userId);
   const openAlertModal = useOpenAlertModal();
+
+  const [isUnfollowButtonHovered, setIsUnfollowButtonHovered] = useState(false);
 
   const { mutate: createFollow, isPending: isCreateFollowPending } =
     useCreateFollow({
@@ -58,10 +61,12 @@ export default function FollowButton({
         <Button
           disabled={isPending}
           onClick={handleUnfollowClick}
-          variant={"secondary"}
+          variant={isUnfollowButtonHovered ? "destructive" : "secondary"}
           className="cursor-pointer"
+          onMouseEnter={() => setIsUnfollowButtonHovered(true)}
+          onMouseLeave={() => setIsUnfollowButtonHovered(false)}
         >
-          언팔로우
+          {isUnfollowButtonHovered ? "언팔로우" : "팔로잉"}
         </Button>
       ) : (
         <Button
