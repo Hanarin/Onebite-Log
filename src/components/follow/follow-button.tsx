@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { useCreateFollow } from "@/hooks/mutations/follow/use-create-follow";
 import { toast } from "sonner";
 import { useDeleteFollow } from "@/hooks/mutations/follow/use-delete-follow";
+import { useOpenAlertModal } from "@/store/alert-modal";
+import { useProfileData } from "@/hooks/queries/use-profile-data";
 
 export default function FollowButton({
   userId,
@@ -14,6 +16,8 @@ export default function FollowButton({
   isFollowee: boolean;
 }) {
   const session = useSession();
+  const { data: profile } = useProfileData(userId);
+  const openAlertModal = useOpenAlertModal();
 
   const { mutate: createFollow, isPending: isCreateFollowPending } =
     useCreateFollow({
@@ -35,17 +39,25 @@ export default function FollowButton({
 
   const isPending = isCreateFollowPending || isDeleteFollowPending;
 
+  const handleUnfollowClick = () => {
+    openAlertModal({
+      title: "언팔로우",
+      description: `${profile?.nickname}님을 언팔로우 하시겠습니까?`,
+      onPositive: () => {
+        deleteFollow({
+          follower_id: session!.user.id,
+          followee_id: userId,
+        });
+      },
+    });
+  };
+
   return (
     <div className="flex gap-5">
       {isFollowee ? (
         <Button
           disabled={isPending}
-          onClick={() =>
-            deleteFollow({
-              follower_id: session!.user.id,
-              followee_id: userId,
-            })
-          }
+          onClick={handleUnfollowClick}
           variant={"secondary"}
           className="cursor-pointer"
         >
