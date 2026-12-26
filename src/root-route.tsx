@@ -9,6 +9,8 @@ import ResetPasswordPage from "@/pages/reset-password-page";
 import GlobalLayout from "@/components/layout/global-layout";
 import GuestOnlyLayout from "@/components/layout/guest-only-layout";
 import MemberOnlyLayout from "@/components/layout/member-only-layout";
+import FollowingListPage from "@/pages/following-list-page";
+import FollowerListPage from "@/pages/follower-list-page";
 
 export default function RootRoute() {
   return (
@@ -24,6 +26,11 @@ export default function RootRoute() {
           <Route path="/" element={<IndexPage />} />
           <Route path="/post/:postId" element={<PostDetailPage />} />
           <Route path="/profile/:userId" element={<ProfileDetailPage />} />
+          <Route
+            path="/following-list/:userId"
+            element={<FollowingListPage />}
+          />
+          <Route path="/follower-list/:userId" element={<FollowerListPage />} />
           <Route path="/reset-password" element={<ResetPasswordPage />} />
         </Route>
 

@@ -22,6 +22,27 @@ export async function fetchFollowers(userId: string) {
   return data;
 }
 
+export async function fetchIsInFollow({
+  follower_id,
+  followee_id,
+}: {
+  follower_id: string;
+  followee_id: string;
+}) {
+  const filters = {
+    follower_id,
+    followee_id,
+  };
+  const { data, error } = await supabase
+    .from("follow")
+    .select("*")
+    .match(filters)
+    .maybeSingle();
+
+  if (error) throw error;
+  return data !== null;
+}
+
 export async function createFollow({
   follower_id,
   followee_id,

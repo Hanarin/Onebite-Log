@@ -18,14 +18,17 @@ export function useCreateFollow(callbacks?: UseMutationCallback) {
       queryClient.setQueryData<Follower[]>(
         QUERY_KEYS.follow.follower(newFollow.followee_id),
         (followers) => {
-          if (!followers)
-            throw new Error(
-              "팔로워 목록이 캐시 데이터에 저장되어있지 않습니다.",
-            );
-          if (!profile)
-            throw new Error("사용자의 프로필 정보를 찾을 수 없습니다.");
+          if (!followers || !profile) return followers;
           return [{ ...newFollow, follower: profile }, ...followers];
         },
+      );
+
+      queryClient.setQueryData(
+        QUERY_KEYS.follow.isInFollow({
+          followerId: newFollow.follower_id,
+          followeeId: newFollow.followee_id,
+        }),
+        true,
       );
     },
     onError: (error) => {

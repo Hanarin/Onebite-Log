@@ -18,6 +18,13 @@ export const QUERY_KEYS = {
     all: ["follow"],
     follower: (userId: string) => ["follow", "follower", userId],
     following: (userId: string) => ["follow", "following", userId],
+    isInFollow: ({
+      followerId,
+      followeeId,
+    }: {
+      followerId: string;
+      followeeId: string;
+    }) => ["follow", "isInFollow", followerId, followeeId],
   },
 };
 

@@ -7,6 +7,7 @@ import EditProfileButton from "@/components/profile/edit-profile-button";
 import { useFollowersData } from "@/hooks/queries/use-followers-data";
 import { useFollowingsData } from "@/hooks/queries/use-followings-data";
 import FollowButton from "../follow/follow-button";
+import { Link } from "react-router";
 
 export default function ProfileInfo({ userId }: { userId: string }) {
   const session = useSession();
@@ -38,10 +39,10 @@ export default function ProfileInfo({ userId }: { userId: string }) {
     return <Loader />;
 
   const isMine = session?.user.id === userId;
-  const isFollower = followings.some(
+  const isFollowingMe = followings.some(
     (following) => following.followee_id === session?.user.id,
   );
-  const isFollowee = followers.some(
+  const isFollowedByMe = followers.some(
     (follower) => follower.follower_id === session?.user.id,
   );
 
@@ -56,7 +57,7 @@ export default function ProfileInfo({ userId }: { userId: string }) {
           <div className="text-xl font-bold">{profile.nickname}</div>
           <div className="text-muted-foreground">{profile.bio}</div>
         </div>
-        {isFollower && (
+        {isFollowingMe && (
           <div className="text-muted-foreground bg-accent rounded-sm px-1 text-sm">
             나를 팔로우합니다
           </div>
@@ -67,19 +68,25 @@ export default function ProfileInfo({ userId }: { userId: string }) {
       ) : (
         <FollowButton
           userId={userId}
-          isFollower={isFollower}
-          isFollowee={isFollowee}
+          isFollowingMe={isFollowingMe}
+          isFollowedByMe={isFollowedByMe}
         />
       )}
       <div className="flex gap-5">
-        <div className="flex cursor-pointer gap-2">
+        <Link
+          className="flex cursor-pointer gap-2"
+          to={`/following-list/${userId}`}
+        >
           <div>{followings.length}</div>
           <div className="text-muted-foreground">팔로우 중</div>
-        </div>
-        <div className="flex cursor-pointer gap-2">
+        </Link>
+        <Link
+          className="flex cursor-pointer gap-2"
+          to={`/follower-list/${userId}`}
+        >
           <div>{followers.length}</div>
           <div className="text-muted-foreground">팔로워</div>
-        </div>
+        </Link>
       </div>
     </div>
   );

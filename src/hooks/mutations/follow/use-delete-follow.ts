@@ -16,14 +16,18 @@ export function useDeleteFollow(callbacks?: UseMutationCallback) {
       queryClient.setQueryData<Follower[]>(
         QUERY_KEYS.follow.follower(deletedFollow.followee_id),
         (followers) => {
-          if (!followers)
-            throw new Error(
-              "팔로워 목록이 캐시 데이터에 저장되어있지 않습니다.",
-            );
+          if (!followers) return followers;
           return followers.filter(
             (follower) => follower.follower_id !== session!.user.id,
           );
         },
+      );
+      queryClient.setQueryData(
+        QUERY_KEYS.follow.isInFollow({
+          followerId: deletedFollow.follower_id,
+          followeeId: deletedFollow.followee_id,
+        }),
+        false,
       );
     },
     onError: (error) => {
